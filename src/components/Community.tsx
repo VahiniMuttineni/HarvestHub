@@ -2,27 +2,28 @@ import { MessageSquare, Users, Heart } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useNavigate } from "react-router-dom";
 
 const discussions = [
   {
-    author: "Sarah Johnson",
-    initials: "SJ",
+    author: "Ravi Kumar",
+    initials: "RK",
     title: "Best practices for organic tomato farming",
     excerpt: "I've been experimenting with companion planting and saw amazing results...",
     likes: 24,
     replies: 12,
   },
   {
-    author: "Mike Chen",
-    initials: "MC",
+    author: "Lakshmi",
+    initials: "DL",
     title: "Irrigation system recommendations",
     excerpt: "Looking for advice on drip irrigation vs sprinkler systems for wheat...",
     likes: 18,
     replies: 8,
   },
   {
-    author: "Emma Rodriguez",
-    initials: "ER",
+    author: "Ramu",
+    initials: "MR",
     title: "Dealing with clay soil challenges",
     excerpt: "My farm has heavy clay soil and I'm struggling with drainage...",
     likes: 31,
@@ -31,6 +32,7 @@ const discussions = [
 ];
 
 export const Community = () => {
+  const navigate = useNavigate();
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -89,7 +91,11 @@ export const Community = () => {
           ))}
 
           <div className="text-center pt-6">
-            <Button variant="hero" size="lg">
+            <Button 
+              variant="hero" 
+              size="lg"
+              onClick={() => navigate("/community")}
+            >
               Join the Community
               <Users className="ml-2 h-5 w-5" />
             </Button>

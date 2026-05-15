@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sprout, ChevronDown } from "lucide-react";
+import { Sprout, ChevronDown, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -10,6 +10,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-farm.jpg";
 
 interface HeroProps {
@@ -17,6 +19,8 @@ interface HeroProps {
 }
 
 export const Hero = ({ onRecommendationsUpdate }: HeroProps) => {
+  const { farmer, logout } = useAuth();
+  const navigate = useNavigate();
   const [soilType, setSoilType] = useState("");
   const [location, setLocation] = useState("");
   const [season, setSeason] = useState("");
@@ -37,6 +41,17 @@ export const Hero = ({ onRecommendationsUpdate }: HeroProps) => {
           backgroundImage: `linear-gradient(rgba(30, 40, 20, 0.7), rgba(30, 40, 20, 0.5)), url(${heroImage})`,
         }}
       />
+
+      {/* Top Navigation */}
+      <div className="absolute top-4 right-4 z-20 flex gap-2">
+        <Button onClick={() => navigate("/profile")} variant="outline" size="sm" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+          <User className="w-4 h-4 mr-2" />
+          {farmer?.name}
+        </Button>
+        <Button onClick={logout} variant="outline" size="sm" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+          <LogOut className="w-4 h-4" />
+        </Button>
+      </div>
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 py-20 text-center">

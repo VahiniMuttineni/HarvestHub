@@ -4,6 +4,7 @@ import { CropRecommendations } from "@/components/CropRecommendations";
 import { Features } from "@/components/Features";
 import { Community } from "@/components/Community";
 import { Footer } from "@/components/Footer";
+import { FarmerDashboard } from "@/components/FarmerDashboard";
 
 const Index = () => {
   const [selectedSoilType, setSelectedSoilType] = useState<string>("");
